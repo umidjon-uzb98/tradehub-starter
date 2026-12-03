@@ -1,0 +1,70 @@
+databaseChangeLog:
+  - changeSet:
+      id: 029-add-order-status
+      author: umidjon
+      changes:
+        - addColumn:
+            tableName: orders
+            columns:
+              - column:
+                  name: status
+                  type: VARCHAR(20)
+                  constraints:
+                    nullable: true
+
+  - changeSet:
+      id: 030-backfill-order-status
+      author: umidjon
+      changes:
+        - sql:
+            sql: |
+              UPDATE orders
+              SET status = 'PENDING'
+              WHERE status IS NULL;
+      rollback: empty
+
+  - changeSet:
+      id: 031-add-order-status-default
+      author: umidjon
+      changes:
+        - addDefaultValue:
+            tableName: orders
+            columnName: status
+            columnDataType: VARCHAR(20)
+            defaultValue: PENDING
+
+  - changeSet:
+      id: 032-add-order-status-not-null
+      author: umidjon
+      changes:
+        - addNotNullConstraint:
+            tableName: orders
+            columnName: status
+            columnDataType: VARCHAR(20)
+
+  - changeSet:
+      id: 033-add-order-status-check
+      author: umidjon
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE orders
+              ADD CONSTRAINT chk_orders_status
+              CHECK (status IN ('PENDING', 'PAID', 'CANCELLED'));
+      rollback:
+        - sql:
+            sql: |
+              ALTER TABLE orders
+              DROP CONSTRAINT chk_orders_status;
+
+  - changeSet:
+      id: 034-add-order-status-index
+      author: umidjon
+      changes:
+        - createIndex:
+            tableName: orders
+            indexName: idx_orders_status
+            unique: false
+            columns:
+              - column:
+                  name: status

@@ -1,0 +1,47 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: tradehub-docker-db
+
+    environment:
+      POSTGRES_DB: tradehub_docker
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+
+    ports:
+      - "127.0.0.1:5436:5432"
+
+    volumes:
+      - tradehub_pgdata_v18:/var/lib/postgresql
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d tradehub_docker"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    # Joriy katalogdagi Dockerfile orqali image yaratish
+    build: .
+
+    # Yaratilgan image nomi va versiyasi
+    image: tradehub-app:2.0
+    pull_policy: build
+
+    container_name: tradehub-app
+
+    ports:
+      - "127.0.0.1:8080:8080"
+
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/tradehub_docker
+      SPRING_DATASOURCE_USERNAME: postgres
+      DB_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD is required}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET is required}
+
+volumes:
+  tradehub_pgdata_v18:

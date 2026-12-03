@@ -1,0 +1,20 @@
+databaseChangeLog:
+  - changeSet:
+      id: 010-add-product-price-check
+      author: umidjon
+      preConditions:
+        - onFail: HALT
+        - tableExists:
+            tableName: products
+        - columnExists:
+            tableName: products
+            columnName: price
+        - sqlCheck:
+            expectedResult: "0"
+            sql: SELECT COUNT(*) FROM products WHERE price < 0
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE products
+              ADD CONSTRAINT chk_products_price
+              CHECK (price >= 0);

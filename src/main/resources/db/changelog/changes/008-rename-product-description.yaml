@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - changeSet:
+      id: 008-rename-product-description
+      author: umidjon
+      preConditions:
+        - onFail: HALT
+        - tableExists:
+            tableName: products
+        - columnExists:
+            tableName: products
+            columnName: description
+      changes:
+        - renameColumn:
+            tableName: products
+            oldColumnName: description
+            newColumnName: details
+            columnDataType: VARCHAR(1000)

@@ -1,0 +1,10 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-backfill-product-sku
+      author: umidjon
+      changes:
+        - sql:
+            sql: |
+              UPDATE products
+              SET sku = 'SKU-' || id
+              WHERE sku IS NULL;

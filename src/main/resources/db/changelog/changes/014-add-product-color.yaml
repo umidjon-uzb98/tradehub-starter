@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - changeSet:
+      id: 014-add-product-color
+      author: umidjon
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - columnExists:
+                tableName: products
+                columnName: color
+      changes:
+        - addColumn:
+            tableName: products
+            columns:
+              - column:
+                  name: color
+                  type: VARCHAR(50)

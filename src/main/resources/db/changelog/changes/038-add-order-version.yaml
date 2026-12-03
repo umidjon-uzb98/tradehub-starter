@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: 038-add-order-version
+      author: tradehub
+      changes:
+        - addColumn:
+            tableName: orders
+            columns:
+              - column:
+                  name: version
+                  type: BIGINT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false

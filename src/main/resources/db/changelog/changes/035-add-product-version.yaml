@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: 035-add-product-version
+      author: umidjon
+      changes:
+        - addColumn:
+            tableName: products
+            columns:
+              - column:
+                  name: version
+                  type: BIGINT
+                  defaultValueNumeric: 0
+                  constraints:
+                    nullable: false

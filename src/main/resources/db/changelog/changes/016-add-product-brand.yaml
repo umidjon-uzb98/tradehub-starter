@@ -1,0 +1,14 @@
+databaseChangeLog:
+  - changeSet:
+      id: 016-add-product-brand
+      author: umidjon
+      labels: product
+      changes:
+        - addColumn:
+            tableName: products
+            columns:
+              - column:
+                  name: brand
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: true

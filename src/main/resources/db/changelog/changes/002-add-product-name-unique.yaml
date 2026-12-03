@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-add-product-name-unique
+      author: umidjon
+      changes:
+        - addUniqueConstraint:
+            tableName: products
+            columnNames: name
+            constraintName: uk_products_name

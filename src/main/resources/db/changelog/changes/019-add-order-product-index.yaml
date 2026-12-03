@@ -1,0 +1,12 @@
+databaseChangeLog:
+  - changeSet:
+      id: 019-add-order-product-index
+      author: umidjon
+      changes:
+        - createIndex:
+            tableName: orders
+            indexName: idx_orders_product_id
+            columns:
+              - column:
+                  name: product_id
+            unique: false

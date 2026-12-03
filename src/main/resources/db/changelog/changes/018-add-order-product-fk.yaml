@@ -1,0 +1,12 @@
+databaseChangeLog:
+  - changeSet:
+      id: 018-add-order-product-fk
+      author: umidjon
+      changes:
+        - addForeignKeyConstraint:
+            baseTableName: orders
+            baseColumnNames: product_id
+            referencedTableName: products
+            referencedColumnNames: id
+            constraintName: fk_orders_product
+            onDelete: RESTRICT

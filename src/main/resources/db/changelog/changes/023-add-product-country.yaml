@@ -1,0 +1,13 @@
+databaseChangeLog:
+  - changeSet:
+      id: 023-add-product-country
+      author: umidjon
+      changes:
+        - addColumn:
+            tableName: products
+            columns:
+              - column:
+                  name: country
+                  type: VARCHAR(100)
+                  constraints:
+                    nullable: true

@@ -1,0 +1,17 @@
+databaseChangeLog:
+  - changeSet:
+      id: 011-test-mark-ran
+      author: umidjon
+      preConditions:
+        - onFail: MARK_RAN
+        - not:
+            - columnExists:
+                tableName: products
+                columnName: sku
+      changes:
+        - addColumn:
+            tableName: products
+            columns:
+              - column:
+                  name: sku
+                  type: VARCHAR(50)

@@ -1,0 +1,19 @@
+databaseChangeLog:
+  - changeSet:
+      id: 009-modify-product-details-type
+      author: umidjon
+      preConditions:
+        - onFail: HALT
+        - tableExists:
+            tableName: products
+        - columnExists:
+            tableName: products
+            columnName: details
+        - sqlCheck:
+            expectedResult: "0"
+            sql: SELECT COUNT(*) FROM products WHERE LENGTH(details) > 500
+      changes:
+        - modifyDataType:
+            tableName: products
+            columnName: details
+            newDataType: VARCHAR(500)

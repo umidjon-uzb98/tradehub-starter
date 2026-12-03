@@ -1,0 +1,13 @@
+databaseChangeLog:
+  - changeSet:
+      id: 028-add-product-price-index
+      author: umidjon
+      runInTransaction: false
+      changes:
+        - sql:
+            sql: |
+              CREATE INDEX CONCURRENTLY idx_products_price
+              ON products(price);
+      rollback:
+        - sql:
+            sql: DROP INDEX idx_products_price;

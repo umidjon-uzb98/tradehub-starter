@@ -1,0 +1,13 @@
+databaseChangeLog:
+  - changeSet:
+      id: 013-test-warn
+      author: umidjon
+      preConditions:
+        - onFail: WARN
+        - not:
+            - columnExists:
+                tableName: products
+                columnName: color
+      changes:
+        - sql:
+            sql: SELECT 1;

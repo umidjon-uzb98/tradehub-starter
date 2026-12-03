@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - changeSet:
+      id: 026-create-product-view
+      author: umidjon
+      runOnChange: true
+      changes:
+        - sql:
+            sql: |
+              CREATE OR REPLACE VIEW v_products AS
+              SELECT id, name, price, stock
+              FROM products;

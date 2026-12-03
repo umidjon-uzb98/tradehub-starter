@@ -1,0 +1,21 @@
+spring:
+  application:
+    name: tradehub-starter
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/tradehub_migration_test
+    username: postgres
+    password: ${DB_PASSWORD}
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+

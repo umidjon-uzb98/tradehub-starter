@@ -1,0 +1,16 @@
+databaseChangeLog:
+  - changeSet:
+      id: 012-test-continue
+      author: umidjon
+      preConditions:
+        - onFail: CONTINUE
+        - columnExists:
+                tableName: products
+                columnName: color
+      changes:
+        - addColumn:
+            tableName: products
+            columns:
+              - column:
+                  name: weight
+                  type: DECIMAL(10,2)

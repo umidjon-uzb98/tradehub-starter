@@ -1,0 +1,8 @@
+databaseChangeLog:
+  - changeSet:
+      id: 027-test-run-always
+      author: umidjon
+      runAlways: true
+      changes:
+        - sql:
+            sql: SELECT 1;

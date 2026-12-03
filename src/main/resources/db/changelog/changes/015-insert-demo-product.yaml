@@ -1,0 +1,10 @@
+databaseChangeLog:
+  - changeSet:
+      id: 015-insert-demo-product
+      author: umidjon
+      context: "@dev"
+      changes:
+        - sql:
+            sql: |
+              INSERT INTO products (name,price,stock,sku)
+              VALUES('Demo Laptop', 500.00, 10, 'DEMO-001');

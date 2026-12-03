@@ -1,0 +1,9 @@
+databaseChangeLog:
+  - changeSet:
+      id: 006-add-product-sku-not-null
+      author: umidjon
+      changes:
+        - addNotNullConstraint:
+            tableName: products
+            columnName: sku
+            columnDataType: VARCHAR(50)

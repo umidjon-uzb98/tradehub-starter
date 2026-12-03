@@ -1,0 +1,15 @@
+databaseChangeLog:
+  - changeSet:
+      id: 024-add-product-warranty-check
+      author: umidjon
+      changes:
+        - sql:
+            sql: |
+              ALTER TABLE products
+              ADD CONSTRAINT chk_products_warranty
+              CHECK (warranty_months >= 0);
+      rollback:
+        - sql:
+            sql: |
+              ALTER TABLE products
+              DROP CONSTRAINT chk_products_warranty;
